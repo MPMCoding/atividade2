@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Sistema de Triagem - Missão Marte 2030</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Classes de Resultado */
+        .apto {
+            background-color: #d4edda;
+            color: #155724;
+            display: block !important;
+        }
+
+        .inapto {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block !important;
+        }
+
+        .invalid {
+            border: #721c24 2px solid;
+        }
+
+        .erro {
+            color: #721c24;
+            display: none;
+        }
+
+        .disable {
+            background-color: #764ba228 !important;
+            cursor: not-allowed;
+        }
+
+        .erroIdade {
+            padding-top: 15px;
+        }
+
+        footer{
+            text-align: center;
+            margin-top: 20px;
+            color: #646464;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Triagem de Astronautas</h1>
+        <p class="subtitle">Missão Marte 2030 - Agência Espacial Brasileira</p>
+
+        <!-- Formulário -->
+        <div class="form-group">
+            <label>Idade do Candidato:</label>
+            <input type="number" oninput="validarIdade()" id="idade" placeholder="Ex: 30">
+            <span id="erroIdade"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Horas de voo:</label>
+            <input type="number" oninput="validarHorasVoo()" id="horasVoo" placeholder="Ex: 1000">
+            <span id="erroVoo"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Nota Psicológica:</label>
+            <input type="number" oninput="validarNotaPsicologica()" id="notaPsicologica" placeholder="Max: 10">
+            <span id="erroPsicologico"></span>
+        </div>
+
+
+        <!-- Coloque os demais inputs abaixo: -->
+
+
+        <!-- Botão de Ação -->
+        <button id="botaoAvaliar" class="disable" onclick="avaliarCandidato()">Avaliar Candidato</button>
+
+        <!-- Resultado -->
+        <p id="resultado"> teste </p>
+
+        <footer>@Matheus PM</footer>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
